@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مَسَار | MASAR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--navy:#0f1f3d;--navy2:#1b3157;--gold:#b8923f;--gold2:#d9bd7a;
+--ivory:#faf6ec;--card:#fff;--ink:#1a2238;--mut:#667089;--line:#e6dfcc;
+--bg:var(--ivory);box-sizing:border-box;
+}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--bg:#0b1630;--card:#13254a;--ink:#f3efe2;--mut:#aab3c8;--line:#2a3d66}
+}
+*{box-sizing:border-box}
+html{height:100%;scroll-behavior:smooth;scroll-padding-top:90px}
+.palette{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.palette-label{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;white-space:nowrap}
+.palette-label input[type=color]{width:38px;height:34px;padding:3px;border-radius:9px;cursor:pointer}
+.swatches{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.swatch{width:28px;height:28px;flex:none;padding:0;border:2px solid var(--card);border-radius:50%;cursor:pointer;box-shadow:0 0 0 1px var(--line);transition:transform .15s,box-shadow .15s}
+.swatch:hover{transform:scale(1.08)}
+.swatch.active{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold)}
+@media(max-width:520px){.palette{gap:8px}.swatches{gap:7px}.swatch{width:26px;height:26px}}
+body{margin:0;font-family:Tajawal,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;min-height:100%}
+header{position:sticky;top:0;z-index:20;background:rgba(15,31,61,.95);color:white;display:flex;align-items:center;gap:12px;padding:10px 18px;flex-wrap:wrap;backdrop-filter:blur(14px);box-shadow:0 5px 20px #0f1f3d22}
+.logo{order:1}
+#hr{order:3;display:flex;align-items:center;gap:8px;position:relative;flex:0 0 auto!important}
+#hr .ib{align-self:center}
+.logo{order:1;display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:white;text-decoration:none;white-space:nowrap}
+.logo small{color:var(--gold2);font-weight:500;letter-spacing:2px;font-size:12px}
+nav{order:2;display:flex;gap:4px;flex-wrap:wrap;align-items:center;justify-content:center;margin-inline-start:auto}
+nav a{color:#dfe5f2;text-decoration:none;padding:6px 11px;border-radius:20px;font-size:14px;white-space:nowrap;line-height:1.4}
+nav a.on,nav a:hover{background:var(--gold);color:white}
+main{position:relative;z-index:1;width:min(100%,1100px);margin:auto;padding:22px 16px 40px;min-height:70vh}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;border-radius:26px;padding:40px 26px;text-align:center}
+.hero h1{font-size:clamp(27px,5vw,43px);margin:12px 0;color:var(--gold2)}
+.hero p{max-width:650px;margin:0 auto 22px;color:#e6ebf6}
+.hero2{background:radial-gradient(circle at 80% 20%,#2f5aa8 0,transparent 45%),linear-gradient(135deg,#0f1f3d,#1b3157);color:white;border-radius:26px;padding:34px 26px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;overflow:hidden}
+.hero2 h1{color:var(--gold2);font-size:clamp(26px,4.5vw,40px);line-height:1.4}
+.hero2 p{color:#e6ebf6}
+.hviz{position:relative;min-height:260px;display:grid;place-items:center}
+.road svg{width:100%;max-height:280px}
+.fc{position:absolute;display:flex;gap:6px;align-items:center;background:#ffffff1c;border:1px solid #ffffff33;border-radius:14px;padding:6px 12px;font-size:13px;color:white}
+.fc0{top:2%;right:0}.fc1{top:2%;left:0}.fc2{bottom:8%;left:0}.fc3{bottom:8%;right:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--gold);color:white;border:0;border-radius:30px;padding:10px 22px;font:700 15px Tajawal,sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn.alt{background:transparent;border:1.5px solid var(--gold);color:var(--gold)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn.danger{background:#a33}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;transition:.2s}
+.card:hover{box-shadow:0 8px 24px #0f1f3d18;transform:translateY(-2px)}
+.card h3{margin:4px 0;font-size:18px}
+.ico{font-size:28px}
+.mut{color:var(--mut);font-size:14px}
+.chip{display:inline-block;background:#b8923f22;color:var(--gold);border-radius:14px;padding:2px 10px;font-size:13px;margin:2px}
+.pick{cursor:pointer;text-align:center;user-select:none}
+.pick.sel{border:2px solid var(--gold);background:#b8923f14}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:16px Tajawal,sans-serif;background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #b8923f66;border-color:var(--gold)}
+textarea{resize:vertical}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 140px}
+h2{color:var(--gold);margin:26px 0 6px}
+.badge{background:var(--navy);color:var(--gold2);border-radius:20px;padding:2px 12px;font-weight:700;font-size:13px}
+.note{background:#b8923f1c;border:1px dashed var(--gold);border-radius:12px;padding:10px 14px;font-size:14px;margin:12px 0}
+footer{position:relative;z-index:1;background:var(--navy);color:#dfe5f2;text-align:center;padding:26px 16px;margin-top:30px}
+footer b{color:var(--gold2)}
+footer .names{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.tbl{overflow-x:auto}
+.art{height:120px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:52px;margin-bottom:10px;overflow:hidden}
+.prov{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:2px 10px;background:var(--card)}
+.cmp{border-collapse:collapse;min-width:520px;width:100%}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:8px;text-align:start;vertical-align:top}
+.chipb{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 12px;margin:3px;cursor:pointer;font:14px Tajawal,sans-serif}
+.chipb.sel{background:var(--gold);color:white;border-color:var(--gold)}
+.ib{background:none;border:0;color:inherit;cursor:pointer;padding:6px;border-radius:50%;position:relative}
+.dot{position:absolute;top:-2px;inset-inline-start:-2px;background:var(--gold);color:white;border-radius:10px;font-size:11px;padding:0 5px}
+.uchip{display:flex;align-items:center;gap:7px;color:white;text-decoration:none;font-size:14px}
+.avd{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#d9bd7a,#b8923f);color:#0f1f3d;font-weight:800;overflow:hidden}
+.np{position:absolute;top:48px;inset-inline-end:10px;width:min(340px,92vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 12px 36px #0003;max-height:70vh;overflow:auto}
+.ni{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ni button{background:none;border:0;color:var(--gold);cursor:pointer}
+.ov{position:fixed;inset:0;background:#0008;z-index:100;display:flex;align-items:center;justify-content:center;padding:14px}
+.mdl{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;max-width:440px;width:100%;max-height:90vh;overflow:auto;position:relative}
+.mdl .x{position:absolute;top:8px;inset-inline-start:8px;background:none;border:0;cursor:pointer;color:var(--mut)}
+#cb{position:fixed;bottom:14px;inset-inline-end:14px;z-index:15;background:var(--navy);color:white;border-radius:30px;padding:8px 16px;gap:12px;align-items:center;box-shadow:0 8px 24px #0005}
+.fab{position:fixed;bottom:14px;inset-inline-start:14px;z-index:15;background:var(--gold);color:white;border:0;border-radius:30px;padding:10px 16px;display:flex;gap:6px;align-items:center;font:700 15px Tajawal,sans-serif;cursor:pointer;box-shadow:0 8px 24px #0004}
+.ap{position:fixed;bottom:70px;inset-inline-start:14px;z-index:16;width:min(360px,calc(100vw - 28px));height:min(480px,70vh);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;display:none;flex-direction:column;box-shadow:0 14px 40px #0004}
+.ap.open{display:flex}
+.aph{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--navy);color:white;border-radius:18px 18px 0 0}
+#cbody{flex:1;overflow:auto;padding:10px}
+.m{padding:8px 12px;border-radius:14px;margin:6px 0;max-width:90%;white-space:pre-wrap}
+.m.user{background:#b8923f22;margin-inline-start:auto}
+.m.assistant{background:var(--line)}
+.auth-wrap{min-height:75vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-card{width:100%;max-width:440px;padding:28px;border-radius:24px}
+.auth-logo{text-align:center;margin-bottom:20px}
+.auth-logo h1{color:var(--gold);margin:4px 0}
+.auth-tabs{display:flex;gap:8px;margin-bottom:18px}
+.auth-tabs button{flex:1}
+.back{color:var(--gold);text-decoration:none;font-weight:700}
+.spin{width:42px;height:42px;border:4px solid var(--line);border-top-color:var(--gold);border-radius:50%;margin:80px auto;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+header{min-height:68px}
+.floating-art{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.float-shape{position:absolute;display:block;border:1px solid color-mix(in srgb,var(--gold) 38%,transparent);opacity:.45;animation:floaty 12s ease-in-out infinite}
+.float-shape:nth-child(1){width:92px;height:92px;top:22%;left:4%;border-radius:28px;transform:rotate(25deg)}
+.float-shape:nth-child(2){width:54px;height:54px;top:66%;right:5%;border-radius:50%;animation-delay:-3s}
+.float-shape:nth-child(3){width:70px;height:70px;top:82%;left:15%;border-radius:50% 10% 50% 10%;animation-delay:-6s}
+.float-shape:nth-child(4){width:38px;height:38px;top:42%;right:12%;border-radius:10px;transform:rotate(45deg);animation-delay:-8s}
+@keyframes floaty{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -18px;rotate:14deg}}
+@media(max-width:860px){
+header{gap:8px}
+nav{width:auto;order:2;overflow:visible;flex:1 1 100%;margin-inline-start:0}
+nav a{white-space:nowrap;font-size:13px;padding:5px 9px}
+.hero2{grid-template-columns:1fr}
+.hviz{min-height:220px}
+}
+@media(max-width:520px){
+main{padding:16px 12px 30px}
+.hero2{padding:25px 18px}
+.row>*{flex-basis:100%}
+header{padding:9px 12px;gap:6px}
+.logo{font-size:18px}
+#hr{order:2;margin-inline-start:auto}
+nav{order:3;width:100%;flex:1 1 100%;margin-inline-start:0;padding-bottom:3px;gap:3px}
+nav a{padding:4px 8px;font-size:12px}
+html{scroll-padding-top:130px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.float-shape:nth-child(1){width:56px;height:56px;left:2%}
+.float-shape:nth-child(4){right:3%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+html.reduce-motion,html.reduce-motion * ,html.reduce-motion *::before,html.reduce-motion *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+.switch{position:relative;display:inline-block;width:52px;height:30px;flex:none}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch span{position:absolute;inset:0;border-radius:20px;background:var(--line);cursor:pointer;transition:background .2s}
+.switch span::before{content:"";position:absolute;width:22px;height:22px;top:4px;right:4px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 4px #0003}
+.switch input:checked+span{background:var(--gold)}
+.switch input:checked+span::before{transform:translateX(-22px)}
+.switch input:focus-visible+span{outline:3px solid #b8923f66;outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="floating-art" aria-hidden="true"><i class="float-shape"></i><i class="float-shape"></i><i class="float-shape"></i><i class="float-shape"></i></div>
+<header id="header">
+<a class="logo" href="#home">
+<svg width="38" height="38" viewBox="0 0 48 48" aria-label="شعار مسار">
+<circle cx="24" cy="24" r="21" fill="none" stroke="#d9bd7a" stroke-width="2.5"/>
+<path d="M14 38 L22 20 L26 28 L34 10" fill="none" stroke="#d9bd7a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27 10 H34 V17" fill="none" stroke="#d9bd7a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="14" cy="38" r="2.6" fill="#fff"/>
+</svg>
+<span>مَسَار <small>MASAR</small></span>
+</a>
+<nav id="nav"></nav>
+<div class="row" id="hr" style="flex:0 1 auto"></div>
+</header>
+
+<main id="app"><div class="spin"></div></main>
+
+<footer>
+<div>بإشراف الأستاذة / <b>ندى الزهراني</b></div>
+<div style="margin-top:6px">إعداد الطالبات:</div>
+<div class="names">
+<span>هديل الفهمي</span><span>ألما فلمبان</span><span>راما قدح</span>
+<span>مي الدعدي</span><span>ريماس الغامدي</span><span>أسيل بخش</span>
+</div>
+<div style="color:var(--gold2);font-weight:700">«مسار... لأن مستقبلك يبدأ بخطوة».</div>
+</footer>
+
+<script>
+"use strict";
+
+/* =========================
+   البيانات الأساسية
+========================= */
+
+const F=[
+["tech","التقنية والبرمجة والذكاء الاصطناعي"],
+["design","التصميم والجرافيك والإبداع"],
+["med","الطب والعلوم والصحة"],
+["eng","الهندسة والابتكار"],
+["biz","الإدارة وريادة الأعمال"],
+["media","الإعلام وصناعة المحتوى"],
+["cyber","الأمن السيبراني"],
+["lang","اللغات والترجمة"],
+["law","القانون والأنظمة"],
+["mkt","التسويق والتجارة الإلكترونية"],
+["sci","العلوم والبحث العلمي"],
+["soft","المهارات الشخصية والقيادية"]
+];
+
+const FN=Object.fromEntries(F.map(x=>[x[0],x[1]]));
+
+const P={
+tuwaiq:["أكاديمية طويق","https://tuwaiq.edu.sa"],
+doroob:["منصة دروب","https://doroob.sa"],
+satr:["منصة سطر","https://satr.codes"],
+edraak:["إدراك","https://www.edraak.org"],
+coursera:["Coursera","https://www.coursera.org"],
+edx:["edX","https://www.edx.org"]
+};
+
+const C=[
+[1,"أساسيات تطوير الويب","tuwaiq","tech",1,40,["HTML","CSS","JavaScript"]],
+[2,"مقدمة في الذكاء الاصطناعي","coursera","tech",1,15,["التعلم الآلي","التفكير الحاسوبي"]],
+[3,"البرمجة بلغة بايثون للمبتدئين","satr","tech",1,30,["Python","حل المشكلات"]],
+[4,"مدخل إلى الأمن السيبراني","tuwaiq","cyber",1,25,["أمن الشبكات","الوعي الأمني"]],
+[5,"أساسيات التصميم الجرافيكي","edraak","design",1,20,["الألوان","الطباعة","التكوين"]],
+[6,"تصميم تجربة المستخدم UX","coursera","design",2,35,["البحث","النماذج الأولية"]],
+[7,"ريادة الأعمال وبناء المشروع","doroob","biz",1,18,["نموذج العمل","التخطيط"]],
+[8,"إدارة المشاريع","edx","biz",2,40,["التخطيط","إدارة الوقت"]],
+[9,"صناعة المحتوى الرقمي","doroob","media",1,12,["الكتابة","التصوير","السرد"]],
+[10,"التسويق الرقمي والتجارة الإلكترونية","coursera","mkt",2,32,["إعلانات","تحليلات"]],
+[11,"اللغة الإنجليزية والترجمة","edraak","lang",1,30,["ترجمة","كتابة"]],
+[12,"مدخل إلى الأنظمة والقانون","edx","law",1,22,["القراءة القانونية","التحليل"]],
+[13,"مناهج البحث العلمي","edx","sci",2,28,["منهجية البحث","تحليل البيانات"]],
+[14,"مدخل إلى الصحة العامة","coursera","med",1,20,["الصحة العامة","الإحصاء الحيوي"]],
+[15,"أساسيات الهندسة والابتكار","edx","eng",1,26,["التفكير التصميمي","النمذجة"]],
+[16,"مهارات القيادة والتواصل","doroob","soft",1,10,["التواصل","القيادة","العمل الجماعي"]],
+[17,"تحليل البيانات المتقدم","coursera","tech",3,45,["SQL","تصور البيانات"]],
+[18,"استراتيجيات القيادة المتقدمة","edx","soft",3,30,["اتخاذ القرار","إدارة الفرق"]]
+].map(a=>({
+id:a[0],t:a[1],p:a[2],f:a[3],lv:a[4],h:a[5],sk:a[6],
+mode:a[2]==="tuwaiq"?"both":"remote"
+}));
+
+const LV=["","مبتدئ","متوسط","متقدم"];
+const LVN={"مبتدئ":1,"متوسط":2,"متقدم":3};
+
+const PATHS={
+tech:["مطوّر/ة برمجيات ومتخصص/ة ذكاء اصطناعي","تحليل البيانات وبناء التطبيقات"],
+cyber:["متخصص/ة أمن سيبراني","حماية الأنظمة والبيانات"],
+design:["مصمم/ة تجربة وواجهات","الإبداع البصري والمنتجات الرقمية"],
+med:["مسار الصحة والعلوم الطبية","الرعاية الصحية والبحث الطبي"],
+eng:["مهندس/ة مبتكر/ة","تصميم الحلول والمنتجات"],
+biz:["رائد/ة أعمال ومدير/ة مشاريع","بناء المشاريع وإدارتها"],
+media:["صانع/ة محتوى وإعلامي/ة","السرد والإنتاج الرقمي"],
+lang:["مترجم/ة ومتخصص/ة لغات","الترجمة والتواصل الدولي"],
+law:["مستشار/ة قانوني/ة","الأنظمة والامتثال"],
+mkt:["متخصص/ة تسويق رقمي","التجارة الإلكترونية والنمو"],
+sci:["باحث/ة علمي/ة","المنهجية والتحليل"],
+soft:["قيادي/ة ومدرّب/ة مهارات","القيادة وبناء الفرق"]
+};
+
+const COL={
+tech:"#1b3157,#2f5aa8",cyber:"#0f1f3d,#7a2f3a",
+design:"#6b3a7a,#d9bd7a",med:"#1f6a63,#7fc4b8",
+eng:"#3a3f4a,#b8923f",biz:"#0f1f3d,#b8923f",
+media:"#7a3a2f,#d9a56a",lang:"#1f4f7a,#8fc1e3",
+law:"#2c2c3c,#8a7a5a",mkt:"#a35a1f,#f0c27a",
+sci:"#1f5a3a,#9ccfa6",soft:"#4a2f7a,#c6a8e8"
+};
+
+const IC={
+tech:"M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14",
+design:"M4 20l4-1 11-11-3-3L5 16zM14 6l3 3",
+med:"M9 3h6v6h6v6h-6v6H9v-6H3V9h6z",
+eng:"M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3",
+biz:"M4 20V10M10 20V4M16 20v-8M22 20H2",
+media:"M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3",
+cyber:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
+lang:"M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18",
+law:"M12 3v18M5 21h14M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z",
+mkt:"M3 4h3l2 12h11l2-8H7M9 20h.01M18 20h.01",
+sci:"M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M8 15h8",
+soft:"M9 11a3 3 0 100-6 3 3 0 000 6zM3 20a6 6 0 0112 0M17 11a3 3 0 100-6",
+star:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",
+bell:"M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4",
+user:"M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0",
+lock:"M6 11h12v10H6zM8 11V8a4 4 0 018 0v3",
+check:"M5 12l5 5 9-10",
+warn:"M12 3l10 18H2zM12 10v5M12 18h.01",
+compare:"M4 6h7M4 12h7M4 18h7M15 6h5M15 12h5M15 18h5",
+trash:"M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14",
+chat:"M4 5h16v11H9l-5 4z",
+send:"M3 11l18-8-8 18-2-8z",
+img:"M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4",
+compass:"M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z",
+rocket:"M12 3c4 2 6 6 5 11l-3 3h-4l-3-3C6 9 8 5 12 3zM9 18l-3 3M15 18l3 3",
+bulb:"M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5V16h8v-2.5A6 6 0 0012 3z",
+cap:"M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5",
+path:"M6 20a2 2 0 100-4 2 2 0 000 4zM18 8a2 2 0 100-4 2 2 0 000 4zM8 18h6a4 4 0 000-8h-4a4 4 0 010-8h4",
+x:"M6 6l12 12M18 6L6 18",
+arrow:"M19 12H5M11 6l-6 6 6 6"
+};
+
+function ic(n,s=20){
+return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${n==="starf"?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex:none"><path d="${IC[n==="starf"?"star":n]||""}"/></svg>`;
+}
+
+const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const DEF=()=>({
+name:"",interests:[],skills:"",grow:"",level:"",goals:"",
+mode:"",time:"",fav:[],started:{},bio:"",avatar:"",
+nd:[],nr:[]
+});
+
+/* =========================
+   نظام الحسابات التجريبي
+========================= */
+
+const AUTH_KEY="masar_demo_accounts_v2";
+const SESSION_KEY="masar_demo_session_v2";
+const COLOR_KEY="masar_accent_color_v1";
+const MOTION_KEY="masar_reduce_motion_v1";
+
+function setReducedMotion(enabled){
+document.documentElement.classList.toggle("reduce-motion",!!enabled);
+localStorage.setItem(MOTION_KEY,enabled?"1":"0");
+}
+
+function applyAccent(color){
+if(!/^#[0-9a-f]{6}$/i.test(color))return;
+document.documentElement.style.setProperty("--gold",color);
+localStorage.setItem(COLOR_KEY,color);
+}
+
+let S=DEF(),certs=[],currentEmail="",ME=null;
+let CMP=[],toast="",npOpen=false,pend="",chat=[];
+let q={s:"",f:"",l:"",p:""};
+let sv=null,cid=0;
+
+const app=document.getElementById("app");
+const nav=document.getElementById("nav");
+const hr=document.getElementById("hr");
+
+function getAccounts(){
+try{return JSON.parse(localStorage.getItem(AUTH_KEY))||{}}
+catch(e){return {}}
+}
+
+function saveAccounts(accounts){
+localStorage.setItem(AUTH_KEY,JSON.stringify(accounts));
+}
+
+function saveLocalAccount(){
+if(!currentEmail)return;
+const accounts=getAccounts();
+if(!accounts[currentEmail])return;
+accounts[currentEmail].profile=S;
+accounts[currentEmail].certs=certs;
+saveAccounts(accounts);
+}
+
+function save(){
+clearTimeout(sv);
+sv=setTimeout(saveLocalAccount,250);
+}
+
+function loadLocalAccount(email){
+const accounts=getAccounts();
+const account=accounts[email];
+if(!account)return false;
+
+currentEmail=email;
+S={...DEF(),...(account.profile||{})};
+certs=account.certs||[];
+ME={email,name:S.name};
+localStorage.setItem(SESSION_KEY,email);
+return true;
+}
+
+function showAuth(mode="login"){
+document.body.classList.remove("mo");
+document.getElementById("nav").innerHTML="";
+document.getElementById("hr").innerHTML="";
+document.getElementById("app").innerHTML=`
+<section class="auth-wrap">
+<div class="card auth-card">
+<div class="auth-logo">
+<div style="font-size:38px;color:var(--gold)">✦</div>
+<h1>مَسَار</h1>
+<div class="mut">خطوتك الأولى نحو مستقبلك</div>
+</div>
+<div class="auth-tabs">
+<button class="btn ${mode==="login"?"":"alt"}" onclick="showAuth('login')">تسجيل الدخول</button>
+<button class="btn ${mode==="signup"?"":"alt"}" onclick="showAuth('signup')">إنشاء حساب</button>
+</div>
+<form onsubmit="handleAuth(event,'${mode}')">
+${mode==="signup"?`
+<label>الاسم الكامل</label>
+<input id="authName" required maxlength="60" placeholder="اكتب اسمك">
+`:""}
+<label>البريد الإلكتروني</label>
+<input id="authEmail" type="email" required autocomplete="email" placeholder="example@email.com" dir="ltr">
+<label>كلمة المرور</label>
+<input id="authPassword" type="password" required minlength="6" autocomplete="${mode==="login"?"current-password":"new-password"}" placeholder="6 أحرف على الأقل" dir="ltr">
+${mode==="signup"?`
+<label>تأكيد كلمة المرور</label>
+<input id="authConfirm" type="password" required minlength="6" placeholder="أعد كتابة كلمة المرور" dir="ltr">
+`:""}
+<p id="authError" style="color:#c44;min-height:24px"></p>
+<button class="btn" type="submit" style="width:100%">
+${mode==="login"?"تسجيل الدخول":"إنشاء حساب جديد"}
+</button>
+</form>
+<div class="note" style="margin-top:18px">
+هذا تسجيل تجريبي محلي. لا تستخدمي كلمة مرور حقيقية أو مستخدمة في حساب آخر. بياناتك تبقى على هذا الجهاز والمتصفح فقط.
+</div>
+</div>
+</section>`;
+}
+
+window.handleAuth=function(event,mode){
+event.preventDefault();
+const email=document.getElementById("authEmail").value.trim().toLowerCase();
+const password=document.getElementById("authPassword").value;
+const error=document.getElementById("authError");
+const accounts=getAccounts();
+
+if(mode==="signup"){
+const name=document.getElementById("authName").value.trim();
+const confirm=document.getElementById("authConfirm").value;
+
+if(!name){error.textContent="اكتبي اسمك أولًا.";return}
+if(password!==confirm){error.textContent="كلمتا المرور غير متطابقتين.";return}
+if(accounts[email]){error.textContent="هذا البريد مسجل بالفعل. سجّلي الدخول.";return}
+
+accounts[email]={
+password,
+profile:{...DEF(),name},
+certs:[]
+};
+saveAccounts(accounts);
+}else{
+if(!accounts[email]||accounts[email].password!==password){
+error.textContent="البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+return;
+}
+}
+
+if(!loadLocalAccount(email)){
+error.textContent="تعذر فتح الحساب.";
+return;
+}
+
+location.hash="#home";
+route();
+};
+
+window.logout=function(){
+saveLocalAccount();
+localStorage.removeItem(SESSION_KEY);
+currentEmail="";
+S=DEF();certs=[];ME=null;CMP=[];chat=[];
+showAuth("login");
+};
+
+function initDemo(){
+const email=localStorage.getItem(SESSION_KEY);
+if(email&&loadLocalAccount(email))route();
+else showAuth("login");
+}
+
+/* =========================
+   تحليل الاهتمامات والترشيح
+========================= */
+
+function hasProfile(){return S.interests.length>0&&!!S.level}
+
+function score(c){
+let s=0,why=[];
+const hit=S.interests.includes(c.f);
+
+if(hit){s+=55;why.push("ترتبط باهتمامك بمجال «"+FN[c.f]+"»")}
+
+const lv=LVN[S.level]||0;
+if(lv){
+const d=Math.abs(c.lv-lv);
+s+=d===0?20:d===1?10:0;
+if(d===0)why.push("مستواها يناسب مستواك الحالي");
+}
+
+const gt=(S.grow+" "+S.skills).toLowerCase();
+if(c.sk.some(k=>gt.includes(k.toLowerCase()))||gt.includes(FN[c.f].slice(0,6))){
+s+=10;why.push("تغطي مهارات ترغبين بتطويرها");
+}
+
+if(!S.mode||S.mode==="both"||c.mode==="both"||S.mode===c.mode){
+s+=10;
+if(S.mode)why.push("تناسب نمط التعلم المفضل");
+}
+
+if(S.interests.length&&!hit)s=Math.min(s,30);
+
+return{s:Math.min(99,s),why:why.join("، ")||"ترشيح عام لعدم وجود بيانات كافية"};
+}
+
+function ranked(){
+return C.map(c=>({...c,m:score(c).s,why:score(c).why})).sort((a,b)=>b.m-a.m);
+}
+
+function topPaths(){
+const w={};
+S.interests.forEach(i=>w[i]=50);
+ranked().forEach(c=>{if(S.interests.includes(c.f))w[c.f]=(w[c.f]||0)+c.m});
+return Object.entries(w).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>({
+k,v:Math.min(98,Math.round(60+v/8)),n:PATHS[k]
+}));
+}
+
+function prog(){
+const a=[S.name,S.interests.length,S.level,S.skills,S.goals,S.mode&&S.time,certs.length,S.bio,S.avatar];
+return Math.round(a.filter(Boolean).length/a.length*100);
+}
+
+function skillPct(){
+const v=Object.values(S.started||{});
+return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0;
+}
+
+function missing(){
+const m=[];
+if(!S.name)m.push("أضيفي اسمك");
+if(!S.avatar)m.push("أضيفي صورة شخصية");
+if(!S.bio)m.push("اكتبي نبذة شخصية");
+if(!S.interests.length)m.push("اختاري اهتماماتك");
+if(!S.level)m.push("حددي مستواك");
+if(!S.skills)m.push("أضيفي مهاراتك");
+if(!S.goals)m.push("اكتبي أهدافك");
+if(!(S.mode&&S.time))m.push("حددي نمط التعلم والوقت");
+if(!certs.length)m.push("ارفعي شهادة أو خبرة");
+return m;
+}
+
+/* =========================
+   المظهر وبطاقات الدورات
+========================= */
+
+function art(c){
+return `<div class="art" style="background:linear-gradient(135deg,${COL[c.f]});color:white">${ic(c.f,58)}</div>`;
+}
+
+function prov(k){
+return `<span class="prov">${E(P[k][0])}</span>`;
+}
+
+function modeT(c){return c.mode==="both"?"حضوري وعن بُعد":"عن بُعد"}
+
+function courseCard(c){
+const r=c.m!=null?c:{...c,m:score(c).s,why:score(c).why};
+const fav=S.fav.includes(c.id);
+const st=S.started[c.id];
+
+return `<div class="card">
+${art(c)}
+<div class="row" style="justify-content:space-between">${prov(c.p)}<span class="badge">توافق ${r.m}%</span></div>
+<h3>${E(c.t)}</h3>
+<div class="mut">${FN[c.f]}</div>
+<div style="margin:6px 0">
+<span class="chip">${LV[c.lv]}</span>
+<span class="chip">≈${c.h} ساعة</span>
+<span class="chip">${modeT(c)}</span>
+</div>
+<div class="bar"><i style="width:${r.m}%"></i></div>
+${st!=null?`<div class="mut">تقدمك ${st}%</div>`:""}
+<div class="row" style="margin-top:10px">
+<a class="btn sm" href="#course-${c.id}">تفاصيل الدورة</a>
+<button class="btn sm alt" onclick="cmpT(${c.id})">${CMP.includes(c.id)?"في المقارنة":"قارن"}</button>
+<button class="btn sm alt" onclick="favT(${c.id})">${fav?"★ مفضلة":"☆ حفظ"}</button>
+</div>
+</div>`;
+}
+
+const pages={};
+
+pages.home=()=>`
+<section class="hero2">
+<div>
+<span class="badge">منصة اكتشاف المسار</span>
+<h1>مستقبلك لا يبدأ بالصدفة، بل بخطوة تعرفين فيها نفسك</h1>
+<p>منصة تساعدك على اكتشاف اهتماماتك والتعرف على مهاراتك والوصول إلى الدورات التدريبية التي تناسب طموحاتك.</p>
+<a class="btn" href="#${hasProfile()?"path":"discover"}">ابدئي رحلتك</a>
+</div>
+<div class="hviz">
+<div class="road">
+<svg viewBox="0 0 400 280" aria-label="مسارات مستقبلية">
+<path d="M200 270 L200 170 L70 40 M200 170 L200 30 M200 170 L330 40" stroke="#d9bd7a" stroke-width="15" fill="none" stroke-linecap="round" opacity=".6"/>
+<path d="M200 270 L200 170 L70 40 M200 170 L200 30 M200 170 L330 40" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="5 8"/>
+<circle cx="70" cy="40" r="12" fill="#d9bd7a"/>
+<circle cx="200" cy="30" r="12" fill="#d9bd7a"/>
+<circle cx="330" cy="40" r="12" fill="#d9bd7a"/>
+</svg>
+</div>
+<div class="fc fc0">${ic("compass",18)} اكتشاف الاهتمامات</div>
+<div class="fc fc1">${ic("bulb",18)} بناء المهارات</div>
+<div class="fc fc2">${ic("rocket",18)} اكتشاف الفرص</div>
+<div class="fc fc3">${ic("path",18)} رسم المستقبل</div>
+</div>
+</section>
+<h2>كيف يعمل مسار؟</h2>
+<div class="grid">
+${[["compass","اكتشفي اهتماماتك","استبيان تفاعلي يساعدك على فهم ميولك."],["cap","أضيفي خبراتك","اجمعي مهاراتك وشهاداتك في ملف واحد."],["path","اكتشفي مسارك","تحليل اهتماماتك واقتراح المسارات المناسبة."],["rocket","ابدئي التعلم","استكشفي الدورات وقارني بينها."]].map(x=>`
+<div class="card"><div style="color:var(--gold)">${ic(x[0],30)}</div><h3>${x[1]}</h3><div class="mut">${x[2]}</div></div>`).join("")}
+</div>
+<h2>الجهات التدريبية</h2>
+<div class="row">${Object.keys(P).map(prov).join("")}</div>
+<div class="note">ملاحظة: بيانات الدورات في هذا النموذج تجريبية، ويجب التأكد من التفاصيل وشروط التسجيل من الموقع الرسمي لكل جهة.</div>
+`;
+
+pages.discover=()=>`
+<h2>اكتشفي اهتماماتك</h2>
+<div class="mut">اختاري المجالات التي تجذبك، ويمكنك اختيار أكثر من مجال.</div>
+<div class="grid">
+${F.map(f=>`<div class="card pick ${S.interests.includes(f[0])?"sel":""}" onclick="tg('${f[0]}')">
+<div style="color:var(--gold)">${ic(f[0],32)}</div><b>${f[1]}</b>
+</div>`).join("")}
+</div>
+<h2>حدّثينا عنك</h2>
+<div class="card">
+<label>اسمك</label><input id="n" value="${E(S.name)}" placeholder="الاسم الكامل">
+<label>المهارات التي تمتلكينها</label><textarea id="sk" rows="2">${E(S.skills)}</textarea>
+<label>مهارات ومجالات ترغبين بتطويرها</label><textarea id="gr" rows="2">${E(S.grow)}</textarea>
+<label>أهدافك المستقبلية</label><textarea id="go" rows="2">${E(S.goals)}</textarea>
+<label>مستواك الحالي</label>
+<div class="row">${["مبتدئ","متوسط","متقدم"].map(l=>`<button class="chipb ${S.level===l?"sel":""}" onclick="S.level='${l}';route(true)">${l}</button>`).join("")}</div>
+<label>نمط التعلم</label>
+<div class="row">${[["onsite","حضوري"],["remote","عن بُعد"],["both","كلاهما"]].map(m=>`<button class="chipb ${S.mode===m[0]?"sel":""}" onclick="S.mode='${m[0]}';route(true)">${m[1]}</button>`).join("")}</div>
+<label>الوقت المتاح أسبوعيًا</label>
+<select id="tm">${["","أقل من 3 ساعات","3–6 ساعات","6–10 ساعات","أكثر من 10 ساعات"].map(t=>`<option value="${t}" ${S.time===t?"selected":""}>${t||"اختاري الوقت"}</option>`).join("")}</select>
+<p><button class="btn" onclick="saveDisc()">احفظي واعرضي مساري</button></p>
+</div>`;
+
+pages.path=()=>{
+if(!hasProfile())return `<div class="card"><h3>لنبدأ باكتشاف اهتماماتك أولًا</h3><a class="btn" href="#discover">اكتشفي اهتماماتك</a></div>`;
+const tp=topPaths(),top=ranked().slice(0,3);
+return `
+<h2>مسارك المقترح</h2>
+<div class="grid">${tp.map((p,i)=>`
+<div class="card">
+<span class="badge">المسار ${i+1} · ${p.v}%</span>
+<h3>${p.n[0]}</h3><div class="mut">${p.n[1]}</div>
+<p class="mut">رُشّح لك بناءً على اهتماماتك واختياراتك.</p>
+</div>`).join("")}</div>
+<h2>تحليلك الشخصي</h2>
+<div class="card">
+<p><b>أبرز اهتماماتك:</b> ${S.interests.map(i=>`<span class="chip">${FN[i]}</span>`).join("")}</p>
+<p><b>مهاراتك:</b> ${E(S.skills)||"لم تُذكر بعد"}</p>
+<p><b>مهارات ينصح باكتسابها:</b> ${[...new Set(top.flatMap(c=>c.sk))].slice(0,6).map(k=>`<span class="chip">${E(k)}</span>`).join("")}</p>
+<p><b>الشهادات المرفوعة:</b> ${certs.length}</p>
+</div>
+<h2>أفضل الدورات لك</h2>
+<div class="grid">${top.map(courseCard).join("")}</div>
+`;
+};
+
+pages.courses=()=>{
+let list=ranked().filter(c=>
+(!q.f||c.f===q.f)&&(!q.l||String(c.lv)===q.l)&&
+(!q.p||c.p===q.p)&&(!q.s||(c.t+c.sk.join(" ")).toLowerCase().includes(q.s.toLowerCase()))
+);
+return `
+<h2>مكتبة الدورات التدريبية</h2>
+<div class="note">${ic("warn",16)} بيانات الدورات تجريبية، والمدد تقريبية. تحققي من تفاصيل الدورة وشروط التسجيل من الجهة الرسمية.</div>
+<div class="row">
+<input placeholder="ابحثي عن دورة..." value="${E(q.s)}" oninput="q.s=this.value;filterCourses()">
+<select onchange="q.f=this.value;route(true)">
+<option value="">كل المجالات</option>${F.map(f=>`<option value="${f[0]}" ${q.f===f[0]?"selected":""}>${f[1]}</option>`).join("")}
+</select>
+<select onchange="q.l=this.value;route(true)">
+<option value="">كل المستويات</option>${[1,2,3].map(i=>`<option value="${i}" ${q.l==i?"selected":""}>${LV[i]}</option>`).join("")}
+</select>
+<select onchange="q.p=this.value;route(true)">
+<option value="">كل الجهات</option>${Object.entries(P).map(([k,v])=>`<option value="${k}" ${q.p===k?"selected":""}>${v[0]}</option>`).join("")}
+</select>
+</div>
+<div class="grid" id="courseList">${list.map(courseCard).join("")||"<p>لا توجد نتائج مطابقة.</p>"}</div>
+`;
+};
+
+function filterCourses(){
+const el=document.getElementById("courseList");
+if(!el)return;
+const list=ranked().filter(c=>
+(!q.f||c.f===q.f)&&(!q.l||String(c.lv)===q.l)&&
+(!q.p||c.p===q.p)&&(!q.s||(c.t+c.sk.join(" ")).toLowerCase().includes(q.s.toLowerCase()))
+);
+el.innerHTML=list.map(courseCard).join("")||"<p>لا توجد نتائج مطابقة.</p>";
+}
+
+pages.favorites=()=>{
+const list=C.filter(c=>S.fav.includes(c.id));
+return `<h2>المفضلة (${list.length})</h2>
+<div class="grid">${list.map(courseCard).join("")||'<p class="mut">لم تحفظي دورات بعد.</p>'}</div>`;
+};
+
+pages.portfolio=()=>`
+<h2>ملف إنجازاتي</h2>
+<div class="note">${ic("lock",16)} شهاداتك محفوظة في حسابك على هذا الجهاز. الحد الأقصى لحجم الملف 150 كيلوبايت.</div>
+<div class="card">
+<div class="row">
+<div><label>اسم الشهادة</label><input id="ct"></div>
+<div><label>الجهة المانحة</label><input id="ci"></div>
+<div><label>تاريخ الحصول</label><input type="date" id="cd"></div>
+</div>
+<label>الملف (PDF أو صورة)</label>
+<input type="file" id="cf" accept="application/pdf,image/*">
+<p><button class="btn" onclick="addCert()">رفع الشهادة</button></p>
+</div>
+<h2>شهاداتي (${certs.length})</h2>
+<div class="grid">
+${certs.map(c=>`
+<div class="card">
+<h3>${E(c.title)}</h3><div class="mut">${E(c.issuer)} · ${E(c.date)}</div>
+${c.data?`<a class="chip" download="${E(c.title)}" href="${c.data}">تحميل الملف</a>`:""}
+<p><button class="btn sm alt" onclick="editCert('${c.id}')">تعديل</button>
+<button class="btn sm danger" onclick="delCert('${c.id}')">حذف</button></p>
+</div>`).join("")||"<p class='mut'>لم ترفعي شهادات بعد.</p>"}
+</div>
+<div class="card">
+<h3>المهارات والخبرات</h3>
+<textarea id="sk2" rows="3">${E(S.skills)}</textarea>
+<button class="btn sm" onclick="S.skills=document.getElementById('sk2').value;save();route(true)">حفظ</button>
+</div>
+`;
+
+pages.account=()=>{
+const fv=C.filter(c=>S.fav.includes(c.id));
+const st=C.filter(c=>S.started[c.id]!=null);
+return `
+<div class="row">
+<h2>${av(54)} مرحبًا ${E(S.name)||"بك"}</h2>
+<a class="btn sm alt" href="#profile">ملفي الشخصي</a>
+<a class="btn sm" href="#settings">الإعدادات</a>
+</div>
+<div class="card">
+<b>اكتمال ملفك ${prog()}%</b>
+<div class="bar"><i style="width:${prog()}%"></i></div>
+<p><b>تقدمك في تطوير المهارات ${skillPct()}%</b></p>
+<div class="bar"><i style="width:${skillPct()}%"></i></div>
+<p>اهتماماتك: ${S.interests.map(i=>`<span class="chip">${FN[i]}</span>`).join("")||"—"}</p>
+<p>مسارك: ${hasProfile()?topPaths()[0].n[0]:"أكملي الاستبيان"}</p>
+<p>الشهادات: ${certs.length}</p>
+<p class="mut">البريد الإلكتروني: ${E(currentEmail)}</p>
+</div>
+<h2>مقترحة لك</h2>
+<div class="grid">${hasProfile()?ranked().slice(0,3).map(courseCard).join(""):"<p class='mut'>أكملي استبيان الاهتمامات.</p>"}</div>
+<h2>المفضلة</h2>
+<div class="grid">${fv.map(courseCard).join("")||"<p class='mut'>لا توجد دورات محفوظة.</p>"}</div>
+<h2>الدورات التي بدأتها</h2>
+<div class="grid">${st.map(courseCard).join("")||"<p class='mut'>لم تبدئي دورة بعد.</p>"}</div>
+`;
+};
+
+pages.profile=()=>{
+const tp=hasProfile()?topPaths()[0]:null;
+return `
+<div class="card">
+<div class="row" style="flex-wrap:nowrap">
+${av(90)}
+<div style="flex:1">
+<h2 style="margin:0">${E(S.name)||"طالب/ة مسار"}</h2>
+<p class="mut">${E(S.bio)||"لم تضيفي نبذة شخصية بعد."}</p>
+<span class="chip">${ic("lock",13)} ملف خاص</span>
+</div>
+<a class="btn sm" href="#settings">تعديل</a>
+</div>
+</div>
+<div class="grid">
+<div class="card">
+<h3>اكتمال الملف ${prog()}%</h3>
+<div class="bar"><i style="width:${prog()}%"></i></div>
+<p class="mut">لتحسين ملفك:</p>
+<ul>${missing().slice(0,5).map(x=>`<li>${x}</li>`).join("")||"<li>ملفك مكتمل.</li>"}</ul>
+</div>
+<div class="card">
+<h3>المسار المقترح</h3>
+<p>${tp?E(tp.n[0]):"أكملي اكتشاف الاهتمامات"}</p>
+<h3>تقدم المهارات ${skillPct()}%</h3>
+<div class="bar"><i style="width:${skillPct()}%"></i></div>
+</div>
+</div>
+<div class="card">
+<h3>الاهتمامات</h3>
+${S.interests.map(i=>`<span class="chip">${FN[i]}</span>`).join("")||"—"}
+<h3>المهارات</h3><p>${E(S.skills)||"—"}</p>
+<h3>الشهادات والخبرات (${certs.length})</h3>
+${certs.map(c=>`<div>${ic("check",14)} ${E(c.title)} - ${E(c.issuer)}</div>`).join("")||"—"}
+</div>
+`;
+};
+
+pages.settings=()=>`
+<h2>حسابي والإعدادات</h2>
+<div class="card">
+<div class="row" style="align-items:center">
+<div>${av(72)}</div><div><h3 style="margin:0">${E(S.name)||"ملفي الشخصي"}</h3><div class="mut">اكتمال الملف ${prog()}% · الشهادات ${certs.length}</div></div>
+<a class="btn sm alt" href="#path">عرض مساري</a>
+</div>
+<div class="bar" style="margin-top:10px"><i style="width:${prog()}%"></i></div>
+<p class="mut">${E(S.bio)||"أضيفي نبذة قصيرة عنك من المعلومات الشخصية."}</p>
+</div>
+<div class="card">
+<h3>تخصيص لون الموقع</h3>
+<p class="mut">اختاري اللون الأساسي للأزرار والعناوين، وسيُحفظ اختيارك على هذا الجهاز.</p>
+<div class="row" style="align-items:center">
+<label style="flex:0 0 auto;margin:0">اللون المخصص <input type="color" value="${E(localStorage.getItem(COLOR_KEY)||"#b8923f")}" onchange="applyAccent(this.value)" style="width:64px;height:44px;padding:4px;cursor:pointer"></label>
+${["#b8923f","#347a72","#7651a8","#bd5d45","#2875a8"].map(c=>`<button aria-label="اختيار اللون ${c}" onclick="applyAccent('${c}');route(true)" style="width:34px;height:34px;border:2px solid var(--line);border-radius:50%;background:${c};cursor:pointer"></button>`).join("")}
+</div>
+</div>
+<div class="card">
+<h3>${ic("user",20)} المعلومات الشخصية</h3>
+<div class="row" style="align-items:center">
+<div>${pend?`<img src="${pend}" width="96" height="96" style="border-radius:50%;object-fit:cover">`:av(96)}</div>
+<div>
+<label class="btn sm alt" style="margin:0">
+${ic("img",16)} اختيار صورة
+<input type="file" accept="image/jpeg,image/png,image/webp" onchange="fileAv(this)" hidden>
+</label>
+${pend?`<button class="btn sm" onclick="saveAv()">حفظ الصورة</button>`:""}
+${S.avatar||pend?`<button class="btn sm alt" onclick="rmAv()">إزالة الصورة</button>`:""}
+<p class="mut">JPG أو PNG أو WebP.</p>
+</div>
+</div>
+<label>الاسم</label>
+<input value="${E(S.name)}" onchange="S.name=this.value;ME.name=this.value;save();hdr()">
+<label>البريد الإلكتروني</label>
+<input value="${E(currentEmail)}" readonly dir="ltr">
+<label>النبذة الشخصية</label>
+<textarea rows="3" maxlength="300" onchange="S.bio=this.value;save()">${E(S.bio)}</textarea>
+<p><a class="btn sm alt" href="#profile">عرض ملفي الشخصي</a></p>
+</div>
+<div class="card">
+<h3>${ic("compass",20)} الاهتمامات والمهارات</h3>
+<div>${F.map(f=>`<button class="chipb ${S.interests.includes(f[0])?"sel":""}" onclick="tg('${f[0]}')">${f[1]}</button>`).join("")}</div>
+<label>المهارات</label>
+<textarea rows="2" onchange="S.skills=this.value;save()">${E(S.skills)}</textarea>
+<label>الأهداف المستقبلية</label>
+<textarea rows="2" onchange="S.goals=this.value;save()">${E(S.goals)}</textarea>
+<label>مستوى التعلم</label>
+<select onchange="S.level=this.value;save()">
+<option value="">اختاري المستوى</option>
+${["مبتدئ","متوسط","متقدم"].map(x=>`<option ${S.level===x?"selected":""}>${x}</option>`).join("")}
+</select>
+<p class="mut">تتحدث الترشيحات عند تغيير اهتماماتك ومهاراتك.</p>
+<button class="btn sm alt" onclick="resetQ()">إعادة اختبار الاهتمامات</button>
+</div>
+<div class="card">
+<h3>${ic("lock",20)} الخصوصية</h3>
+<p>بيانات الحساب محفوظة محليًا في متصفح هذا الجهاز. لا توجد مزامنة مع أجهزة أخرى.</p>
+<p class="mut">البريد الإلكتروني المرتبط: ${E(currentEmail)}</p>
+</div>
+<div class="card">
+<h3>${ic("trash",20)} حذف بيانات الحساب</h3>
+<p class="mut">سيتم حذف بيانات هذا الحساب التجريبي من هذا الجهاز.</p>
+<button class="btn danger sm" onclick="del1()">حذف حسابي</button>
+</div>
+<div class="card">
+<h3>تسجيل الخروج</h3>
+<p class="mut">الخروج من حسابك والعودة إلى شاشة تسجيل الدخول.</p>
+<button class="btn alt" onclick="logout()">تسجيل الخروج</button>
+</div>
+`;
+
+pages.settings=()=>`
+<h2>الإعدادات</h2>
+<div class="card" id="appearance">
+<h3>المظهر</h3>
+<p class="mut">خصصي اللون الأساسي للموقع. يُحفظ اختيارك على هذا الجهاز.</p>
+<div class="palette">
+<label class="palette-label">اللون المخصص
+<input type="color" aria-label="اختيار لون مخصص" value="${E(localStorage.getItem(COLOR_KEY)||"#b8923f")}" onchange="applyAccent(this.value);route(true)">
+</label>
+<div class="swatches" aria-label="ألوان جاهزة">
+${["#b8923f","#347a72","#7651a8","#bd5d45","#2875a8"].map(c=>`<button class="swatch ${localStorage.getItem(COLOR_KEY)===c?"active":""}" aria-label="اختيار اللون ${c}" title="${c}" onclick="applyAccent('${c}');route(true)" style="background:${c}"></button>`).join("")}
+</div>
+</div>
+</div>
+<div class="card" id="accessibility">
+<h3>إمكانية الوصول</h3>
+<div class="row" style="align-items:center;justify-content:space-between">
+<div><b>تقليل الحركة</b><div class="mut">إيقاف الحركات والانتقالات غير الضرورية في الموقع.</div></div>
+<label class="switch" aria-label="تقليل الحركة"><input type="checkbox" ${localStorage.getItem(MOTION_KEY)==="1"?"checked":""} onchange="setReducedMotion(this.checked)"><span></span></label>
+</div>
+</div>
+<div class="card" id="personal">
+<h3>${ic("user",20)} المعلومات الشخصية</h3>
+<div class="row" style="align-items:center">
+<div>${pend?`<img src="${pend}" width="96" height="96" style="border-radius:50%;object-fit:cover" alt="معاينة الصورة الشخصية">`:av(96)}</div>
+<div>
+<label class="btn sm alt" style="margin:0">
+${ic("img",16)} اختيار صورة
+<input type="file" accept="image/jpeg,image/png,image/webp" onchange="fileAv(this)" hidden>
+</label>
+${pend?`<button class="btn sm" onclick="saveAv()">حفظ الصورة</button>`:""}
+${S.avatar||pend?`<button class="btn sm alt" onclick="rmAv()">إزالة الصورة</button>`:""}
+<p class="mut">JPG أو PNG أو WebP.</p>
+</div>
+</div>
+<label>الاسم</label>
+<input value="${E(S.name)}" onchange="S.name=this.value;ME.name=this.value;save();hdr()">
+<label>البريد الإلكتروني</label>
+<input value="${E(currentEmail)}" readonly dir="ltr">
+<label>النبذة الشخصية</label>
+<textarea rows="3" maxlength="300" onchange="S.bio=this.value;save()">${E(S.bio)}</textarea>
+<label>الاهتمامات</label>
+<div>${F.map(f=>`<button class="chipb ${S.interests.includes(f[0])?"sel":""}" onclick="tg('${f[0]}')">${f[1]}</button>`).join("")}</div>
+<label>المهارات</label>
+<textarea rows="2" onchange="S.skills=this.value;save()">${E(S.skills)}</textarea>
+<label>الأهداف المستقبلية</label>
+<textarea rows="2" onchange="S.goals=this.value;save()">${E(S.goals)}</textarea>
+<label>مستوى التعلم</label>
+<select onchange="S.level=this.value;save()">
+<option value="">اختاري المستوى</option>
+${["مبتدئ","متوسط","متقدم"].map(x=>`<option ${S.level===x?"selected":""}>${x}</option>`).join("")}
+</select>
+<p class="mut">تتحدث الترشيحات عند تغيير اهتماماتك ومهاراتك.</p>
+<button class="btn sm alt" onclick="resetQ()">إعادة اختبار الاهتمامات</button>
+</div>
+<div class="card" id="account-settings">
+<h3>${ic("lock",20)} إعدادات الحساب</h3>
+<p>بيانات الحساب محفوظة محليًا في متصفح هذا الجهاز. لا توجد مزامنة مع أجهزة أخرى.</p>
+<p class="mut">البريد الإلكتروني المرتبط: ${E(currentEmail)}</p>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h3>${ic("trash",20)} حذف بيانات الحساب</h3>
+<p class="mut">سيتم حذف بيانات هذا الحساب التجريبي من هذا الجهاز.</p>
+<button class="btn danger sm" onclick="del1()">حذف حسابي</button>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h3>تسجيل الخروج</h3>
+<p class="mut">الخروج من حسابك والعودة إلى شاشة تسجيل الدخول.</p>
+<button class="btn alt" onclick="logout()">تسجيل الخروج</button>
+</div>
+`;
+
+/* =========================
+   تفاصيل الدورة والمقارنة
+========================= */
+
+pages.course=()=>{
+const c=C.find(x=>x.id===cid);
+if(!c)return pages.courses();
+const r=score(c),p=P[c.p],fav=S.fav.includes(c.id);
+const sim=C.filter(x=>x.f===c.f&&x.id!==c.id).slice(0,3);
+
+return `
+<a class="back" href="#courses">← العودة للدورات</a>
+<div class="card" style="margin-top:12px">
+${art(c)}
+<div>${prov(c.p)}</div>
+<h2>${E(c.t)}</h2>
+<div>
+<span class="chip">${FN[c.f]}</span>
+<span class="chip">${LV[c.lv]}</span>
+<span class="chip">≈${c.h} ساعة</span>
+<span class="chip">${modeT(c)}</span>
+<span class="badge">توافق ${r.s}%</span>
+</div>
+<p class="mut">رشحنا لك هذه الدورة لأنها ${E(r.why)}.</p>
+<div class="note">${ic("warn",16)} بيانات تجريبية: التفاصيل والشروط والتواريخ غير موثقة من الجهة.</div>
+<h3>وصف الدورة</h3>
+<p>دورة تمهيدية في مجال ${FN[c.f]} تقدمها ${p[0]} بحسب النموذج التجريبي.</p>
+<h3>المهارات المستهدفة</h3>
+<p>${c.sk.map(k=>`<span class="chip">${E(k)}</span>`).join("")}</p>
+<details>
+<summary style="cursor:pointer;color:var(--gold);font-weight:bold">عرض الشروط والمتطلبات</summary>
+<ul>${["العمر المطلوب","المؤهل الدراسي","الفئة المستهدفة","المستوى المعرفي","المتطلبات السابقة","شروط الحضور"].map(x=>`<li><b>${x}:</b> غير متوفر في البيانات التجريبية.</li>`).join("")}</ul>
+</details>
+<div class="row" style="margin-top:15px">
+<a class="btn" href="${p[1]}" target="_blank" rel="noopener">زيارة موقع ${p[0]} ↗</a>
+<button class="btn alt" onclick="favT(${c.id})">${fav?"إزالة من المفضلة":"إضافة إلى المفضلة"}</button>
+<button class="btn alt" onclick="startC(${c.id})">تحديث التقدم +10%</button>
+</div>
+<p class="mut">التسجيل يتم لدى الجهة المقدمة وليس عبر مسار.</p>
+</div>
+${sim.length?`<h2>دورات مشابهة</h2><div class="grid">${sim.map(courseCard).join("")}</div>`:""}
+`;
+};
+
+pages.compare=()=>{
+const list=CMP.map(id=>C.find(c=>c.id===id)).filter(Boolean);
+if(list.length<2)return `
+<h2>مقارنة الدورات</h2>
+<div class="card"><p>اختاري دورتين أو ثلاث من مكتبة الدورات باستخدام زر «قارن».</p><a class="btn" href="#courses">إلى الدورات</a></div>`;
+const rows=[
+["الجهة",c=>P[c.p][0]],
+["المدة",c=>"≈"+c.h+" ساعة"],
+["المستوى",c=>LV[c.lv]],
+["طريقة التقديم",modeT],
+["الشهادة","يجب التحقق من الجهة"],
+["شروط القبول","غير متوفرة في البيانات التجريبية"],
+["المهارات",c=>c.sk.join("، ")],
+["التوافق",c=>score(c).s+"%"]
+];
+return `
+<h2>مقارنة الدورات</h2>
+<div class="tbl card">
+<table class="cmp">
+<tr><th></th>${list.map(c=>`<th><a href="#course-${c.id}">${E(c.t)}</a><button class="ib" onclick="cmpT(${c.id})">${ic("x",14)}</button></th>`).join("")}</tr>
+${rows.map(r=>`<tr><th>${r[0]}</th>${list.map(c=>`<td>${E(typeof r[1]==="function"?r[1](c):r[1])}</td>`).join("")}</tr>`).join("")}
+</table>
+</div>`;
+};
+
+/* =========================
+   الإجراءات
+========================= */
+
+window.tg=k=>{
+S.interests=S.interests.includes(k)?S.interests.filter(x=>x!==k):[...S.interests,k];
+save();route(true);
+};
+
+window.saveDisc=()=>{
+const g=id=>document.getElementById(id).value;
+S.name=g("n");
+S.skills=g("sk");
+S.grow=g("gr");
+S.goals=g("go");
+S.time=g("tm");
+if(!S.interests.length||!S.level){
+alert("اختاري اهتمامًا واحدًا ومستوى على الأقل.");
+return;
+}
+save();
+location.hash="#path";
+};
+
+window.favT=id=>{
+S.fav=S.fav.includes(id)?S.fav.filter(x=>x!==id):[...S.fav,id];
+save();route(true);
+};
+
+window.startC=id=>{
+S.started[id]=Math.min(100,(S.started[id]||0)+10);
+save();route(true);
+};
+
+window.cmpT=id=>{
+if(CMP.includes(id))CMP=CMP.filter(x=>x!==id);
+else if(CMP.length>=3){modal("<h3>الحد الأقصى ثلاث دورات</h3><p>أزيلي دورة من المقارنة أولًا.</p>");return}
+else CMP.push(id);
+route(true);
+};
+
+window.addCert=async()=>{
+const t=document.getElementById("ct").value.trim();
+const i=document.getElementById("ci").value.trim();
+const d=document.getElementById("cd").value;
+const f=document.getElementById("cf").files[0];
+
+if(!t||!i){alert("أدخلي اسم الشهادة والجهة المانحة.");return}
+let data="";
+if(f){
+if(f.size>150000){alert("الملف أكبر من 150 كيلوبايت.");return}
+data=await new Promise(resolve=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.readAsDataURL(f);
+});
+}
+certs.push({id:"c"+Date.now(),title:t,issuer:i,date:d,data});
+saveLocalAccount();
+route(true);
+};
+
+window.delCert=id=>{
+certs=certs.filter(c=>c.id!==id);
+saveLocalAccount();route(true);
+};
+
+window.editCert=id=>{
+const c=certs.find(x=>x.id===id);
+if(!c)return;
+const t=prompt("اسم الشهادة",c.title);
+if(t===null)return;
+c.title=t;
+saveLocalAccount();route(true);
+};
+
+window.fileAv=inp=>{
+const f=inp.files[0];
+if(!f)return;
+if(!/^image\/(jpeg|png|webp)$/.test(f.type)){
+alert("الصيغ المسموحة JPG وPNG وWebP.");
+return;
+}
+const im=new Image();
+im.onload=()=>{
+const canvas=document.createElement("canvas");
+canvas.width=canvas.height=256;
+const side=Math.min(im.width,im.height);
+canvas.getContext("2d").drawImage(im,(im.width-side)/2,(im.height-side)/2,side,side,0,0,256,256);
+pend=canvas.toDataURL("image/jpeg",.8);
+URL.revokeObjectURL(im.src);
+route(true);
+};
+im.src=URL.createObjectURL(f);
+};
+
+window.saveAv=()=>{
+S.avatar=pend;pend="";save();hdr();route(true);
+};
+
+window.rmAv=()=>{
+S.avatar="";pend="";save();hdr();route(true);
+};
+
+window.resetQ=()=>{
+S.interests=[];S.level="";
+save();location.hash="#discover";
+};
+
+window.del1=()=>modal(`
+<h3>${ic("warn",20)} حذف الحساب التجريبي</h3>
+<p>سيتم حذف بيانات الحساب من هذا الجهاز. لا يمكن التراجع عن العملية.</p>
+<div class="row">
+<button class="btn alt" onclick="mclose()">إلغاء</button>
+<button class="btn danger" onclick="del2()">متابعة</button>
+</div>
+`);
+
+window.del2=()=>modal(`
+<h3>تأكيد الحذف</h3>
+<p>اكتبي كلمة <b>حذف</b> للتأكيد.</p>
+<input id="dc">
+<div class="row" style="margin-top:12px">
+<button class="btn alt" onclick="mclose()">إلغاء</button>
+<button class="btn danger" onclick="del3()">حذف نهائي</button>
+</div>
+`);
+
+window.del3=()=>{
+const input=document.getElementById("dc");
+if(!input||input.value.trim()!=="حذف"){alert("اكتبي كلمة حذف للتأكيد.");return}
+const accounts=getAccounts();
+delete accounts[currentEmail];
+saveAccounts(accounts);
+localStorage.removeItem(SESSION_KEY);
+currentEmail="";S=DEF();certs=[];ME=null;CMP=[];
+mclose();showAuth("login");
+};
+
+/* =========================
+   الإشعارات والملف الشخصي
+========================= */
+
+function av(size=36){
+if(S.avatar)return `<img src="${S.avatar}" width="${size}" height="${size}" style="border-radius:50%;object-fit:cover" alt="الصورة الشخصية">`;
+return `<span class="avd" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.45)}px">${E((S.name||"م")[0])}</span>`;
+}
+
+function notifs(){
+const n=[];
+if(prog()<100)n.push({id:"prof"+prog(),t:"أكملي ملفك الشخصي",d:"اكتمال ملفك "+prog()+"%. "+(missing()[0]||"")});
+if(hasProfile()){
+ranked().filter(c=>S.interests.includes(c.f)&&c.m>=70).slice(0,2).forEach(c=>n.push({id:"c"+c.id,t:"دورة تناسب اهتماماتك",d:c.t,h:"#course-"+c.id}));
+}
+return n.filter(x=>!(S.nd||[]).includes(x.id));
+}
+
+window.nrd=id=>{S.nr=[...(S.nr||[]),id];save();hdr()};
+window.ndel=id=>{S.nd=[...(S.nd||[]),id];save();hdr()};
+
+function hdr(){
+const ns=notifs();
+const unread=ns.filter(x=>!(S.nr||[]).includes(x.id)).length;
+hr.innerHTML=`
+<button class="ib" onclick="npOpen=!npOpen;hdr()" aria-label="الإشعارات" title="الإشعارات">
+${ic("bell")}${unread?`<b class="dot">${unread}</b>`:""}
+</button>
+${npOpen?`<div class="np">
+<b>الإشعارات</b>
+${ns.map(x=>`
+<div class="ni">
+<div><b>${E(x.t)}</b><div class="mut">${E(x.d)}</div></div>
+<span>
+${x.h?`<a href="${x.h}" onclick="nrd('${x.id}');npOpen=false">فتح</a>`:""}
+<button onclick="nrd('${x.id}')">${ic("check",16)}</button>
+<button onclick="ndel('${x.id}')">${ic("trash",16)}</button>
+</span>
+</div>`).join("")||'<p class="mut">لا توجد إشعارات حاليًا.</p>'}
+</div>`:""}
+`;
+}
+
+/* =========================
+   النوافذ المنبثقة
+========================= */
+
+window.modal=h=>{
+mclose();
+const d=document.createElement("div");
+d.className="ov";
+d.innerHTML=`<div class="mdl" role="dialog" aria-modal="true">
+<button class="x" onclick="mclose()">${ic("x",18)}</button>${h}
+</div>`;
+d.onclick=e=>{if(e.target===d)mclose()};
+document.body.appendChild(d);
+};
+
+window.mclose=()=>{
+const o=document.querySelector(".ov");
+if(o)o.remove();
+};
+
+addEventListener("keydown",e=>{if(e.key==="Escape")mclose()});
+
+/* =========================
+   شريط المقارنة
+========================= */
+
+function cbar(){
+let b=document.getElementById("cb");
+if(!b){
+b=document.createElement("div");
+b.id="cb";
+document.body.appendChild(b);
+}
+b.style.display=CMP.length?"flex":"none";
+b.innerHTML=`<span>${CMP.length} للمقارنة</span><a class="btn sm" href="#compare">قارن الآن</a>`;
+}
+
+/* =========================
+   المساعد
+========================= */
+
+function drawChat(){
+const b=document.getElementById("cbody");
+if(!b)return;
+b.innerHTML=chat.map(m=>`<div class="m ${m.role}"></div>`).join("")||'<p class="mut">اسأليني عن مسارك أو الدورات المقترحة.</p>';
+[...b.querySelectorAll(".m")].forEach((e,i)=>e.textContent=chat[i].content);
+b.scrollTop=b.scrollHeight;
+}
+
+window.askA=()=>{
+const input=document.getElementById("ai");
+const question=input.value.trim();
+if(!question)return;
+input.value="";
+chat.push({role:"user",content:question});
+
+let answer="يمكنني مساعدتك في فهم مسارك والدورات المتاحة. ";
+const text=question.toLowerCase();
+
+if(text.includes("مسار")||text.includes("اهتمام")){
+answer=hasProfile()
+?"اهتماماتك الحالية: "+S.interests.map(i=>FN[i]).join("، ")+". والمسار المقترح لك هو "+topPaths()[0].n[0]+"."
+:"لم تكملي استبيان الاهتمامات بعد. ابدئي من صفحة اكتشاف الاهتمامات.";
+}else if(text.includes("دورة")||text.includes("دورات")){
+answer="يمكنك تصفح مكتبة الدورات. "+(hasProfile()?"أعلى الدورات توافقًا معك: "+ranked().slice(0,3).map(c=>c.t).join("، "):"أكملي الاستبيان أولًا للحصول على ترشيحات أدق.");
+}else if(text.includes("شهادة")){
+answer="يمكنك إضافة شهاداتك من صفحة ملف إنجازاتي، وستظهر ضمن ملفك الشخصي.";
+}else if(text.includes("مهارة")||text.includes("مهارات")){
+answer="المهارات التي أدخلتها: "+(S.skills||"لم تضيفي مهارات بعد.")+" ويمكنك تعديلها من الإعدادات.";
+}else{
+answer="جربي سؤالي عن اهتماماتك أو المسار المقترح أو الدورات أو الشهادات. ويمكنك أيضًا فتح صفحات المنصة من القائمة.";
+}
+
+chat.push({role:"assistant",content:answer});
+drawChat();
+};
+
+window.togA=()=>{
+document.getElementById("ap").classList.toggle("open");
+drawChat();
+};
+
+(()=>{
+const d=document.createElement("div");
+d.innerHTML=`
+<button class="fab" onclick="togA()" aria-label="مساعد مسار">${ic("chat",22)}<span>مساعد مسار</span></button>
+<div class="ap" id="ap">
+<div class="aph"><b>مساعد مسار</b><button class="ib" onclick="togA()">${ic("x",18)}</button></div>
+<div id="cbody"></div>
+<div class="row" style="flex-wrap:nowrap;padding:8px">
+<input id="ai" placeholder="اكتبي سؤالك" onkeydown="if(event.key==='Enter')askA()">
+<button class="btn sm" onclick="askA()">${ic("send",16)}</button>
+</div>
+</div>`;
+document.body.append(...d.childNodes);
+})();
+
+/* =========================
+   التنقل بين الصفحات
+========================= */
+
+const NAV=[
+["home","الرئيسية"],
+["discover","اكتشفي اهتماماتك"],
+["path","مساري المقترح"],
+["courses","الدورات التدريبية"],
+["portfolio","ملف إنجازاتي"],
+["favorites","المفضلة"],
+["settings","الإعدادات"]
+];
+
+function route(keep=false){
+if(!currentEmail){showAuth("login");return}
+
+let h=(location.hash||"#home").slice(1);
+if(h.startsWith("course-")){
+cid=Number(h.slice(7));
+h="course";
+}
+
+if(h==="profile"||h==="account")h="settings";
+const pg=pages[h]?h:"home";
+
+nav.innerHTML=NAV.map(n=>
+`<a href="#${n[0]}" class="${n[0]===pg?"on":""}" ${n[0]===pg?'aria-current="page"':""}>${n[1]}</a>`
+).join("");
+
+const y=window.scrollY;
+document.body.classList.remove("mo");
+npOpen=false;
+app.innerHTML=pages[pg]();
+hdr();cbar();
+if(keep)window.scrollTo(0,y);
+else window.scrollTo(0,0);
+}
+
+window.addEventListener("hashchange",()=>route());
+
+window.addEventListener("scroll",()=>{
+document.getElementById("header").classList.toggle("sc",window.scrollY>20);
+},{passive:true});
+
+/* بدء المنصة */
+applyAccent(localStorage.getItem(COLOR_KEY)||"#b8923f");
+setReducedMotion(localStorage.getItem(MOTION_KEY)==="1");
+initDemo();
+</script>
+</body>
+</html>
